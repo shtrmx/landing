@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --canvas: #fafafa;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-raised: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --hairline: rgba(9, 9, 11, 0.09);
+  --hairline-strong: rgba(9, 9, 11, 0.2);
+  --ink-primary: #09090b;
+  --ink-secondary: #27272a;
+  --ink-muted: #52525b;
+  --spotlight-tint: rgba(9, 9, 11, 0.065);
+}
+
+html.dark {
+  --canvas: #0e0e11;
+  --surface: rgba(22, 22, 27, 0.82);
+  --surface-raised: #1a1a20;
+  --surface-subtle: #202027;
+  --hairline: rgba(250, 250, 250, 0.1);
+  --hairline-strong: rgba(250, 250, 250, 0.22);
+  --ink-primary: #fafafa;
+  --ink-secondary: #e4e4e7;
+  --ink-muted: #a1a1aa;
+  --spotlight-tint: rgba(255, 255, 255, 0.09);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #09090b;
+    color: #fafafa;
+  }
+
+  html.dark ::selection {
+    background-color: #fafafa;
+    color: #0e0e11;
+  }
+}
+
+/* Crisp pixel-art vector rendering */
+.pixel-crisp {
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+}
+
+/* Subtle architectural dot matrix */
+.bg-pixel-grid {
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Safe area bottom padding for mobile drawers */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
