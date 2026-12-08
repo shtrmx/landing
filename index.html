@@ -60,12 +60,11 @@
     })();
   </script>
 
-  <title>Mihail Konstantinov — Python backend & self-hosted infrastructure developer</title>
+  <title>Mihail Konstantinov — Python Backend Developer</title>
   <meta name="description"
     content="Backend developer building async Python services with FastAPI, running my own Docker infrastructure, and shipping frontends with Vue and Nuxt." />
   <meta name="author" content="Mihail Konstantinov" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0e0e11" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://shtrmx.ru/" />
 
   <meta property="og:type" content="profile" />
@@ -87,8 +86,11 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image:alt" content="Mihail Konstantinov — Python backend and self-hosted infrastructure" />
 
-  <!-- Pixel monochrome SVG favicon -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Favicons: .ico first for Google, SVG for modern browsers, PNG fallback -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <!-- Typography: JetBrains Mono + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -108,25 +110,41 @@
 
     ym(114941932, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
   </script>
-  <noscript>
-    <div><img src="https://mc.yandex.ru/watch/114941932" style="position:absolute; left:-9999px;" alt="" /></div>
-  </noscript>
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "name": "@shtrmx — Mihail Konstantinov",
-        "mainEntity": {
-          "@type": "Person",
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://shtrmx.ru/#website",
+          "url": "https://shtrmx.ru/",
           "name": "Mihail Konstantinov",
-          "alternateName": ["@shtrmx", "Shtrmx"],
+          "alternateName": "shtrmx",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://shtrmx.ru/#profile",
+          "url": "https://shtrmx.ru/",
+          "name": "Mihail Konstantinov — Python Backend Developer",
+          "isPartOf": { "@id": "https://shtrmx.ru/#website" },
+          "mainEntity": { "@id": "https://shtrmx.ru/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://shtrmx.ru/#person",
+          "name": "Mihail Konstantinov",
+          "alternateName": ["shtrmx", "Shtrmx"],
+          "url": "https://shtrmx.ru/",
+          "image": "https://shtrmx.ru/og-card.png",
           "email": "mailto:mail@sht0rmx.ru",
           "jobTitle": "Backend & Full-Stack Engineer",
+          "description": "Backend developer building async Python services with FastAPI, running self-hosted Docker infrastructure, and shipping frontends with Vue and Nuxt.",
           "sameAs": [
-            "https://t.me/sht0rmx",
             "https://github.com/shtrmx",
+            "https://t.me/sht0rmx",
             "https://leetcode.com/u/shtrmx",
             "https://www.tiktok.com/@shtrmx"
           ],
@@ -159,13 +177,20 @@
             "LLM Tooling"
           ]
         }
-      }
-    </script>
+      ]
+    }
+  </script>
 </head>
 
 <body
   class="antialiased selection:bg-zinc-950 selection:text-zinc-50 dark:selection:bg-zinc-50 dark:selection:text-zinc-950">
   <div id="root"></div>
+  <noscript>
+    <h1>Mihail Konstantinov — Python Backend Developer</h1>
+    <p>Async Python and FastAPI backends, self-hosted Docker infrastructure, Vue and Nuxt frontends.</p>
+    <p><a href="https://github.com/shtrmx">GitHub</a> · <a href="https://t.me/sht0rmx">Telegram</a></p>
+    <div><img src="https://mc.yandex.ru/watch/114941932" style="position:absolute; left:-9999px;" alt="" /></div>
+  </noscript>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
